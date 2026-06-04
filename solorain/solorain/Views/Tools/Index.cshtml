@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Analiz Araçları";
+}
+
+<div class="container py-5 mt-5">
+    <div id="toolHeader" class="text-center mb-5">
+        <h2 class="fw-bold text-success" id="mainTitle">Sürdürülebilir Eviniz, Akıllı Kazancınız</h2>
+        <p class="text-muted" id="mainSubtitle">Evinizde enerji ve su sistemlerini optimize edin, hem cebinizi hem gezegeni koruyun.</p>
+    </div>
+
+    <div id="step1" class="row g-4 justify-content-center animate__animated animate__fadeIn">
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 rounded-4 p-4 text-center selection-card" onclick="nextStep('new')">
+                <div class="selection-icon mb-3">
+                    <i class="bi bi-house-add text-success display-3"></i>
+                </div>
+                <h4 class="fw-bold">Sistemim Yok</h4>
+                <p class="text-muted small">Yeni bir sistem kurmak istiyorum. Maliyet, tasarruf ve kurulum adımlarını öğrenmek için bu seçeneği kullanın.</p>
+                <button class="btn btn-success rounded-pill px-4 mt-auto fw-bold">Yatırım Simülasyonu</button>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 rounded-4 p-4 text-center selection-card" onclick="nextStep('existing')">
+                <div class="selection-icon mb-3">
+                    <i class="bi bi-graph-up-arrow text-primary display-3"></i>
+                </div>
+                <h4 class="fw-bold">Mevcut Sistemim Var</h4>
+                <p class="text-muted small">Kurulu panel veya yağmur suyu sistemim var. Mevcut performansımı ve doğaya gerçek katkımı ölçmek istiyorum.</p>
+                <button class="btn btn-primary rounded-pill px-4 mt-auto fw-bold">Verimlilik Analizi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="step2" class="row g-4 justify-content-center d-none animate__animated animate__fadeIn">
+        <div class="col-12 text-center mb-4">
+            <button class="btn btn-sm btn-link text-muted text-decoration-none" onclick="goBack(1)">
+                <i class="bi bi-arrow-left"></i> Geri Dön
+            </button>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 rounded-4 p-4 text-center selection-card" onclick="goToSolar()">
+                <div class="selection-icon mb-3">
+                    <i class="bi bi-sun-fill text-warning display-3"></i>
+                </div>
+                <h4 class="fw-bold">Güneş Paneli Sistemi</h4>
+                <p class="text-muted small">Güneşten elektrik üreterek faturalarınızı sıfırlayın ve karbon ayak izinizi azaltın.</p>
+                <button class="btn btn-warning rounded-pill fw-bold mt-auto" style="width: 100%; display: block;">Güneş Analizi</button>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 rounded-4 p-4 text-center selection-card" onclick="goToRain()">
+                <div class="selection-icon mb-3">
+                    <i class="bi bi-droplet-fill text-info display-3"></i>
+                </div>
+                <h4 class="fw-bold">Yağmur Suyu Toplama</h4>
+                <p class="text-muted small">Yağmur suyunu geri kazanarak su tasarrufu sağlayın ve doğayı koruyun.</p>
+                <button class="btn btn-info text-white rounded-pill mt-auto fw-bold" style="width: 100%; display: block;">Su Analizi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .selection-card { transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.05) !important; cursor: pointer; }
+    .selection-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; border-color: #198754 !important; }
+    #step2 .col-md-5:nth-child(2) .selection-card:hover { border-color: #ffc107 !important; }
+    #step2 .col-md-5:nth-child(3) .selection-card:hover { border-color: #0dcaf0 !important; }
+    .selection-icon i { display: inline-block; padding: 20px; background: #f8f9fa; border-radius: 50%; transition: 0.3s; }
+    .selection-card:hover .selection-icon i { background: #e9f5ed; }
+</style>
+
+@section Scripts {
+    <script>
+        let userStatus = "";
+        function nextStep(status) {
+            userStatus = status;
+            document.getElementById('step1').classList.add('d-none');
+            document.getElementById('step2').classList.remove('d-none');
+            document.getElementById('mainTitle').innerText = "Hangi Sistemi İnceleyelim?";
+            document.getElementById('mainSubtitle').innerText = "Analiz etmek istediğiniz kaynak türünü seçerek devam edin.";
+        }
+
+        function goBack(step) {
+            if (step === 1) {
+                document.getElementById('step2').classList.add('d-none');
+                document.getElementById('step1').classList.remove('d-none');
+                document.getElementById('mainTitle').innerText = "Sürdürülebilir Eviniz, Akıllı Kazancınız";
+                document.getElementById('mainSubtitle').innerText = "Evinizde enerji ve su sistemlerini optimize edin, hem cebinizi hem gezegeni koruyun.";
+            }
+        }
+
+        function goToSolar() {
+            if (userStatus === "new") {
+                window.location.href = "/Tools/SolarSetup";
+            } else if (userStatus === "existing") {
+                window.location.href = "/Tools/SolarAnalysis";
+            }
+        }
+
+        function goToRain() {
+            if (userStatus === "new") {
+                window.location.href = "/Tools/RainSetup";
+            } else if (userStatus === "existing") {
+                window.location.href = "/Tools/RainAnalysis";
+            }
+        }
+    </script>
+}

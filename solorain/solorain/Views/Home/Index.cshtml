@@ -1,0 +1,486 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    .hero-section {
+        position: relative;
+        width: 100%;
+        height: 90vh;
+        display: flex;
+        align-items: center;
+        color: white;
+        margin-top: -95px;
+        overflow: hidden; /* Animasyonun taşmasını engeller */
+    }
+
+    .hero-bg-animated {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('/images/hero-bg.jpeg');
+        background-size: cover;
+        background-position: center;
+        z-index: 1;
+        animation: kenBurns 20s ease-in-out infinite alternate;
+        transform: scale(1.1); /* Başlangıçta biraz büyük olmalı ki hareket alanı kalsın */
+    }
+
+    @@keyframes kenBurns {
+        0% {
+            transform: scale(1.1) translate(0, 0);
+        }
+        50% {
+            transform: scale(1.2) translate(-2%, -1%);
+        }
+        100% {
+            transform: scale(1.1) translate(1%, 2%);
+        }
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* Hareketli ışık süzmeleri efekti */
+    .light-rays {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
+        background-size: 200% 200%;
+        animation: raysMove 8s linear infinite;
+        pointer-events: none;
+    }
+
+    @@keyframes raysMove {
+        0% { background-position: -100% -100%; }
+        100% { background-position: 100% 100%; }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 8vw, 4.5rem);
+        font-weight: 800;
+        text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        line-height: 1.1;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+        max-width: 600px;
+        text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        opacity: 0.9;
+    }
+
+    .section-label {
+        color: #2ecc71;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        display: block;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+    }
+
+    /* ── 3D CONTAINER ── */
+    #three-d-canvas {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        z-index: 5;
+        cursor: grab;
+    }
+
+    #three-d-canvas:active { cursor: grabbing; }
+
+    @@media (max-width: 991px) {
+        #three-d-canvas {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin-top: 2rem;
+        }
+        .hero-section { height: auto; padding-bottom: 5rem; }
+    }
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <div class="hero-bg-animated"></div>
+    <div class="hero-overlay"></div>
+    <div class="light-rays"></div>
+    <canvas id="hero-particles" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index: 3; pointer-events: none;"></canvas>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <span class="section-label">SolaRain</span>
+                <h1 class="hero-title mb-4">
+                    Güneşten Güç,<br>
+                    Buluttan <span style="color:#2ecc71">Hayat</span>.
+                </h1>
+                <p class="hero-subtitle mb-5">
+                    Evlerimizi sadece enerji tüketen değil, aynı zamanda enerji ve su üreten 
+                    akıllı ekosistemlere dönüştürüyoruz.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#hakkimizda" class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-sm">Keşfetmeye Başla</a>
+                    <a asp-controller="Tools" asp-action="Index" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-bold">Hemen Hesapla</a>
+                </div>
+            </div>
+            
+            <!-- 3D Scene Container -->
+            <div class="col-lg-6 d-none d-lg-block" style="height: 600px; position: relative;">
+                <div id="three-d-canvas"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="hakkimizda" class="py-5 my-5">
+    <div class="container">
+        <div class="row g-5 align-items-center mb-5">
+            <div class="col-lg-5">
+                <div class="about-card shadow-lg rounded-4 overflow-hidden" style="height: 450px;">
+                    <img src="~/images/sustainable-home.jpg" alt="Sustainable Home" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+            <div class="col-lg-7 ps-lg-5">
+                <span class="section-label">Biz Kimiz?</span>
+                <h2 class="display-4 fw-bold mb-4 text-dark">Sürdürülebilirlik Artık Bir Seçenek Değil.</h2>
+                <p class="lead text-muted mb-4">
+                    SolaRain, Niğde Ömer Halisdemir Üniversitesi'nden doğan, konutlarda 
+                    yenilenebilir enerji ve su yönetimi üzerine uzmanlaşmış bir teknoloji girişimidir.
+                </p>
+                <div class="row g-4 mb-4">
+                    <div class="col-6 border-start border-4 border-success ps-4">
+                        <h4 class="fw-bold mb-0 text-dark">300+</h4>
+                        <p class="text-muted">Analiz Edilen Konut</p>
+                    </div>
+                    <div class="col-6 border-start border-4 border-success ps-4">
+                        <h4 class="fw-bold mb-0 text-dark">%40</h4>
+                        <p class="text-muted">Ortalama Tasarruf</p>
+                    </div>
+                </div>
+                <p class="text-secondary">
+                    Amacımız, her konut sahibinin güneşin ve yağmurun cömert gücünden en verimli şekilde yararlanmasını sağlamaktır. 
+                    Karmaşık mühendislik hesaplamalarını herkes için erişilebilir kılarak, geleceğin yeşil evlerini bugünden inşa ediyoruz.
+                </p>
+            </div>
+        </div>
+
+        <!-- VISION & VALUES -->
+        <div class="row g-4 py-5">
+            <div class="col-md-4 text-center">
+                <div class="feature-card p-4 rounded-4 h-100 shadow-sm border-0 bg-white">
+                    <div class="mb-3 text-success fs-1"><i class="bi bi-tree-fill"></i></div>
+                    <h4 class="fw-bold text-dark">Doğa Dostu</h4>
+                    <p class="text-muted">Karbon ayak izinizi azaltırken, su kaynaklarımızı korumanıza rehberlik ediyoruz.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-card p-4 rounded-4 h-100 shadow-sm border-0 bg-white">
+                    <div class="mb-3 text-primary fs-1"><i class="bi bi-bar-chart-fill"></i></div>
+                    <h4 class="fw-bold text-dark">Veri Odaklı</h4>
+                    <p class="text-muted">Enerji verimliliği analizlerini saniyeler içinde anlaşılır grafiklere dönüştürüyoruz.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-card p-4 rounded-4 h-100 shadow-sm border-0 bg-white">
+                    <div class="mb-3 text-warning fs-1"><i class="bi bi-wallet2"></i></div>
+                    <h4 class="fw-bold text-dark">Ekonomik</h4>
+                    <p class="text-muted">Geleceğin faturalarını bugünden öngörülebilir ve kontrol edilebilir kılıyoruz.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEAM SECTION -->
+        <div class="team-section mt-5 p-5 bg-white shadow-sm rounded-4 text-center border">
+            <span class="section-label">Ekibimiz</span>
+            <h2 class="fw-bold mb-5">SolaRain Arkasındaki Güç</h2>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <div class="rounded-circle bg-success bg-opacity-10 mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="bi bi-person-fill text-success fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">Zeynep Kapucu</h5>
+                        <p class="small text-muted">Kurucu Ortak</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <div class="rounded-circle bg-success bg-opacity-10 mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="bi bi-person-fill text-success fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">İdris Sarı</h5>
+                        <p class="small text-muted">Kurucu Ortak</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <div class="rounded-circle bg-success bg-opacity-10 mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="bi bi-person-fill text-success fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">Fehmi Çetinkaya</h5>
+                        <p class="small text-muted">Kurucu Ortak</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div class="contact-section mt-5 p-5 rounded-4 text-center">
+            <div class="mb-3">
+                <i class="bi bi-envelope-at-fill text-success" style="font-size: 3rem;"></i>
+            </div>
+            <h2 class="fw-bold mb-3">Bizimle İletişime Geçin</h2>
+            <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+                SolaRain projesi hakkında merak ettikleriniz veya iş birliği teklifleriniz için bize her zaman yazabilirsiniz.
+            </p>
+            <a href="mailto:solarainresmi@gmail.com" class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-sm">
+                <i class="bi bi-send-fill me-2"></i> solarainresmi@gmail.com
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="py-5 bg-light">
+    <div class="container text-center mb-5">
+        <span class="section-label">Neden Biz?</span>
+        <h2 class="fw-bold display-5 text-dark">Akıllı Çözümler</h2>
+    </div>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4">
+                    <div class="mb-4 text-success fs-1"><i class="bi bi-sun-fill"></i></div>
+                    <h4 class="fw-bold text-dark">Güneş Enerjisi</h4>
+                    <p class="text-muted">Çatı potansiyelinizi en yüksek verimle elektrik enerjisine dönüştürüyoruz.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4">
+                    <div class="mb-4 text-primary fs-1"><i class="bi bi-cloud-rain-fill"></i></div>
+                    <h4 class="fw-bold text-dark">Yağmur Hasadı</h4>
+                    <p class="text-muted">Boşa giden yağmur suyunu toplayıp filtreleyerek evinize geri kazandırıyoruz.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4">
+                    <div class="mb-4 text-warning fs-1"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h4 class="fw-bold text-dark">Verim Analizi</h4>
+                    <p class="text-muted">Yatırımınızın ne zaman amorti olacağını bilimsel verilerle hesaplıyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // GSAP Giriş Animasyonları
+            gsap.from(".hero-title", { opacity: 0, y: 50, duration: 1.2, ease: "power4.out", delay: 0.3 });
+            gsap.from(".hero-subtitle", { opacity: 0, y: 30, duration: 1.2, ease: "power4.out", delay: 0.5 });
+            gsap.from(".hero-content .btn", { opacity: 0, scale: 0.8, duration: 1, ease: "back.out(1.7)", delay: 0.8, stagger: 0.2 });
+
+            // ─── THREE.JS PROCEDURAL SMART HOUSE ───
+            let scene, camera, renderer, controls, house;
+            const container = document.getElementById('three-d-canvas');
+
+            if (container) {
+                initThree();
+                buildHouse();
+                animateThree();
+            }
+
+            function initThree() {
+                scene = new THREE.Scene();
+                
+                camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+                camera.position.set(12, 8, 12);
+
+                renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.setPixelRatio(window.devicePixelRatio);
+                renderer.shadowMap.enabled = true;
+                container.appendChild(renderer.domElement);
+
+                controls = new OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.autoRotate = true;
+                controls.autoRotateSpeed = 0.5;
+                controls.enableZoom = false;
+
+                // Lighting
+                const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+                scene.add(ambient);
+
+                const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+                sun.position.set(10, 10, 5);
+                sun.castShadow = true;
+                scene.add(sun);
+            }
+
+            function buildHouse() {
+                house = new THREE.Group();
+
+                // Base / Garden
+                const gardenGeo = new THREE.CylinderGeometry(6, 6, 0.2, 32);
+                const gardenMat = new THREE.MeshStandardMaterial({ color: 0x2ecc71 });
+                const garden = new THREE.Mesh(gardenGeo, gardenMat);
+                garden.receiveShadow = true;
+                house.add(garden);
+
+                // Main Body
+                const bodyGeo = new THREE.BoxGeometry(4, 3, 3);
+                const bodyMat = new THREE.MeshStandardMaterial({ color: 0xfdfdfd });
+                const body = new THREE.Mesh(bodyGeo, bodyMat);
+                body.position.y = 1.6;
+                body.castShadow = true;
+                house.add(body);
+
+                // Roof
+                const roofGeo = new THREE.ConeGeometry(3.5, 2, 4);
+                const roofMat = new THREE.MeshStandardMaterial({ color: 0x34495e });
+                const roof = new THREE.Mesh(roofGeo, roofMat);
+                roof.position.y = 4;
+                roof.rotation.y = Math.PI / 4;
+                house.add(roof);
+
+                // Solar Panels
+                const panelGeo = new THREE.BoxGeometry(1.2, 0.05, 0.8);
+                const panelMat = new THREE.MeshStandardMaterial({ color: 0x2c3e50, metalness: 0.8, roughness: 0.2 });
+                for(let i=0; i<2; i++) {
+                    const p = new THREE.Mesh(panelGeo, panelMat);
+                    p.position.set(-1.5 + i*3, 3.8, 1);
+                    p.rotation.x = -0.5;
+                    house.add(p);
+                }
+
+                // Water Tank
+                const tankGeo = new THREE.CylinderGeometry(0.5, 0.5, 1.5, 16);
+                const tankMat = new THREE.MeshStandardMaterial({ color: 0x95a5a6 });
+                const tank = new THREE.Mesh(tankGeo, tankMat);
+                tank.position.set(2.5, 0.8, -2);
+                house.add(tank);
+
+                // Trees
+                for(let i=0; i<3; i++) {
+                    const tree = new THREE.Group();
+                    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.8), new THREE.MeshStandardMaterial({color:0x795548}));
+                    const leaves = new THREE.Mesh(new THREE.SphereGeometry(0.6, 8, 8), new THREE.MeshStandardMaterial({color:0x27ae60}));
+                    leaves.position.y = 0.6;
+                    tree.add(trunk);
+                    tree.add(leaves);
+                    const angle = (i / 3) * Math.PI * 2;
+                    tree.position.set(Math.cos(angle)*4.5, 0.4, Math.sin(angle)*4.5);
+                    house.add(tree);
+                }
+
+                scene.add(house);
+            }
+
+            function animateThree() {
+                requestAnimationFrame(animateThree);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+
+            window.addEventListener('resize', () => {
+                if(!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // ─── PARTICLE SYSTEM (Retained) ───
+            const canvas = document.getElementById('hero-particles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const particleCount = 40;
+
+            function initCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            class Particle {
+                constructor() { this.init(); }
+                init() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(46, 204, 113, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function createParticles() { for (let i = 0; i < particleCount; i++) particles.push(new Particle()); }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animateParticles);
+            }
+
+            initCanvas();
+            createParticles();
+            animateParticles();
+            window.addEventListener('resize', initCanvas);
+        });
+    </script>
+}

@@ -1,0 +1,275 @@
+@model SolaRain.Models.RainSimulationViewModel
+@{
+    ViewData["Title"] = "Yağmur Suyu Hasadı Simülasyonu";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container py-4">
+    <h2 class="text-primary fw-bold mb-4">
+        <i class="bi bi-droplet-half"></i> Yağmur Suyu Hasadı Simülasyonu: <span class="text-dark">@Model.LocationName</span>
+    </h2>
+
+
+    <div class="row g-3 mb-4 text-center">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 bg-white" style="border-radius: 15px; border-top: 5px solid #0d6efd;">
+                <p class="text-muted mb-1">Yıllık Toplanabilir Su</p>
+                <h3 class="fw-bold text-primary">@Model.AnnualHarvestLiters.ToString("N0") Litre</h3>
+                <small class="text-secondary">Çatı alanı & yağış verisi</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 bg-white" style="border-radius: 15px; border-top: 5px solid #2ecc71;">
+                <p class="text-muted mb-1">Yıllık Su Tasarrufu</p>
+                <h3 class="fw-bold text-success">₺@Model.AnnualSavingsTL.ToString("N0")</h3>
+                <small class="text-secondary">Güncel su tarifesi üzerinden</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 bg-white" style="border-radius: 15px; border-top: 5px solid #0dcaf0;">
+                <p class="text-muted mb-1">Kuraklık Dayanıklılığı</p>
+                <h3 class="fw-bold" style="color: #0dcaf0;">@Model.DroughtDays Gün</h3>
+                <small class="text-secondary">Tam dolu depo ile kullanım</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 bg-white" style="border-radius: 15px; border-top: 5px solid #f1c40f;">
+                <p class="text-muted mb-1">Amortisman Süresi</p>
+                <h3 class="fw-bold text-warning">@Model.RoiYears.ToString("N1") Yıl</h3>
+                <small class="text-secondary">Yatırım Geri Dönüşü (ROI)</small>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 p-4" style="border-radius: 20px;">
+                <h5 class="fw-bold mb-4">Aylık Yağış ve Kullanım Dengesi</h5>
+                <canvas id="rainChart" style="max-height: 350px;"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow border-0 p-4 h-100"
+                 style="background: linear-gradient(135deg, #0d6efd, #0dcaf0); border-radius: 20px; color: white;">
+                <h5 class="fw-bold mb-3"><i class="bi bi-water"></i> Su Kullanım Stratejisi</h5>
+                <p class="small opacity-90">Hesaplama özetiniz:</p>
+                <ul class="list-unstyled mt-3">
+                    <li class="mb-3 border-bottom border-white-50 pb-2">
+                        <i class="bi bi-droplet-fill"></i>
+                        <strong>Yıllık Hasat:</strong> @Model.AnnualHarvestLiters.ToString("N0") L
+                    </li>
+                    <li class="mb-3 border-bottom border-white-50 pb-2">
+                        <i class="bi bi-droplets"></i>
+                        <strong>Yıllık Tüketim:</strong> @Model.AnnualConsumptionLiters.ToString("N0") L
+                    </li>
+                    <li class="mb-3 border-bottom border-white-50 pb-2">
+                        <i class="bi bi-cloud-rain"></i>
+                        <strong>Bölge Yağışı:</strong> @Model.AnnualRainfallMm.ToString("N0") mm/yıl
+                    </li>
+                    <li class="mb-0">
+                        <i class="bi bi-shield-check"></i>
+                        <strong>Verimlilik:</strong> %@Model.EfficiencyScore.ToString("N1")
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 20px;">
+                <div class="row g-0">
+                    <div class="col-md-4 d-flex align-items-center justify-content-center text-white"
+                         style="background: linear-gradient(135deg, #0d6efd, #0dcaf0); padding: 30px;">
+                        <div class="text-center">
+                            <i class="bi bi-droplet-fill fs-1"></i>
+                            <h2 class="fw-bold mt-2 mb-0">@Model.CarbonSavedTons.ToString("N2") Ton</h2>
+                            <small class="text-uppercase" style="letter-spacing: 1px;">Yıllık CO₂ Azaltımı</small>
+                        </div>
+                    </div>
+                    <div class="col-md-8 bg-white p-4 border-start">
+                        <h4 class="fw-bold text-primary">
+                            <i class="bi bi-tree-fill text-success me-2"></i> Doğa Mirasınız
+                        </h4>
+                        <p class="text-muted lead" style="font-size: 1.1rem;">
+                            SolaRain ile su hasadı yaparak her yıl
+                            <strong>@Model.TreesEquivalent ağacın</strong> temizlediği havaya eşdeğer bir katkı sağlıyor
+                            ve <strong>@Model.CarbonSavedTons.ToString("N2") ton CO₂ emisyonunu</strong> engelliyorsunuz.
+                        </p>
+                        <div class="progress mt-3" style="height: 8px; border-radius: 5px;">
+                            <div class="progress-bar bg-info" role="progressbar"
+                                 style="width: @Math.Min(Model.EfficiencyScore, 100)%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0"
+                 style="border-radius: 20px; background-color: #f0f7ff; border-left: 10px solid #0d6efd;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">🔍 SolaRain Su Verimlilik Analizi ve Tavsiyesi</h5>
+                            <p class="small text-muted mb-0 text-uppercase" style="letter-spacing: 1px;">
+                                Uzman Mühendis Değerlendirmesi
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            @{
+                                string badge = Model.EfficiencyScore >= 80 ? "YÜKSEK VERİMLİLİK" :
+                                               Model.EfficiencyScore >= 50 ? "ORTA VERİMLİLİK" : "KAPASİTE ARTIŞI ÖNERİLİR";
+                                string badgeColor = Model.EfficiencyScore >= 80 ? "bg-primary" :
+                                                    Model.EfficiencyScore >= 50 ? "bg-warning text-dark" : "bg-danger";
+                                double score = Math.Round(Model.EfficiencyScore / 10, 1);
+                                if (score > 10) score = 10;
+                            }
+                            <span class="badge @badgeColor px-4 py-2 fs-6 mb-1" style="border-radius: 50px;">
+                                @badge
+                            </span>
+                            <h3 class="text-primary fw-bold mb-0">@score.ToString("N1") / 10</h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-7 border-end border-primary-subtle">
+                            <h6 class="fw-bold text-primary">Neden Bu Sistemi Kurmalısınız?</h6>
+                            <p class="text-muted small">
+                                Bulunduğunuz konumdaki yıllık yağış ortalaması
+                                <strong>@Model.AnnualRainfallMm.ToString("N0") mm</strong> ve
+                                çatı alanınız birleştiğinde, yıllık
+                                <strong>@Model.AnnualHarvestLiters.ToString("N0") litre</strong>
+                                su toplayabilirsiniz. Yatırımın geri dönüş süresi
+                                <strong>@Model.RoiYears.ToString("N1") yıl</strong>
+                                ile oldukça cazip bir seviyededir.
+                            </p>
+                        </div>
+                        <div class="col-md-5 ps-md-4">
+                            <h6 class="fw-bold text-info">
+                                <i class="bi bi-info-circle-fill"></i> Kritik Kurulum Notu:
+                            </h6>
+                            <p class="text-muted small">
+                                @if (Model.EfficiencyScore >= 80)
+                                {
+                                    <text>Sisteminiz yeterli kapasitede çalışıyor.
+                                    First Flush ünitesini mutlaka ekleyin,
+                                    verim kaybını minimuma indirir.</text>
+                                }
+                                else if (Model.EfficiencyScore >= 50)
+                                {
+                                    <text>Depo kapasitesini artırarak verimlilik skorunu
+                                    iyileştirebilirsiniz. Dikey modüler depolar
+                                    yerden tasarruf sağlar.</text>
+                                }
+                                else
+                                {
+                                    <text>Çatı alanı veya depo kapasitesi ihtiyaca yetmiyor.
+                                    Daha büyük bir depo veya ek çatı alanı
+                                    değerlendirilebilir.</text>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm" style="border-radius: 12px;">
+        <i class="bi bi-info-circle-fill me-2"></i>
+        <strong>Not:</strong> Bu veriler girdiğiniz parametrelere dayanarak
+        <strong>SolaRain Analiz Motoru</strong> ve Open-Meteo ERA5 iklim verisi kullanılarak hesaplanmıştır.
+    </div>
+
+    <div class="text-center mt-3 mb-4">
+        <a href="/Tools/RainSetup" class="btn btn-outline-primary px-5 py-2" style="border-radius: 10px;">
+            <i class="bi bi-arrow-left me-2"></i> Yeni Simülasyon Yap
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const monthlyHarvest  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyHarvest));
+    const monthlyConsumption = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyConsumption));
+
+    const ctx = document.getElementById('rainChart').getContext('2d');
+    
+    // Gradient for bars
+    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(13, 110, 253, 0.8)');
+    gradient.addColorStop(1, 'rgba(13, 202, 240, 0.4)');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+            datasets: [
+                {
+                    label: 'Hasat Edilebilir Su (Litre)',
+                    data: monthlyHarvest,
+                    backgroundColor: gradient,
+                    borderColor: '#0d6efd',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    barPercentage: 0.6,
+                    order: 2
+                },
+                {
+                    label: 'Tahmini Su İhtiyacı (Litre)',
+                    data: monthlyConsumption,
+                    type: 'line',
+                    borderColor: '#f1c40f',
+                    backgroundColor: 'rgba(241, 196, 15, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#f1c40f',
+                    pointRadius: 4,
+                    fill: true,
+                    tension: 0.4,
+                    order: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { 
+                    position: 'top',
+                    labels: { usePointStyle: true, padding: 20, font: { family: 'Outfit, sans-serif', size: 12 } }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    padding: 12,
+                    cornerRadius: 10,
+                    callbacks: {
+                        label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('tr-TR')} L`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(0,0,0,0.05)' },
+                    ticks: { 
+                        callback: val => val.toLocaleString('tr-TR') + ' L',
+                        font: { size: 11 }
+                    }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 11 } }
+                }
+            }
+        }
+    });
+</script>
+}

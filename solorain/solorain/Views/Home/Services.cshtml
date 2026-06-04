@@ -1,0 +1,115 @@
+@{
+    ViewData["Title"] = "Hizmetlerimiz";
+}
+
+<section class="services-page py-5">
+    <div class="container">
+        
+        <div class="text-center mb-5 pb-3">
+            <h1 class="display-4 fw-bold text-success">SolaRain Hizmetlerimiz</h1>
+            <p class="lead text-muted">Geleceğe güvenle yatırım yapmanızı sağlayan, verimlilik ve sürdürülebilirlik odaklı dijital danışmanlık hizmetlerimiz.</p>
+            <hr class="w-25 mx-auto border-success border-2 opacity-75">
+        </div>
+
+        <div class="row align-items-center mb-5 pb-lg-5">
+            <div class="col-lg-6 order-lg-1">
+                <h2 class="fw-bold mb-4">1. Güneş Enerjisi Verimlilik Analizi</h2>
+                <p>Evinizin çatı özelliklerini ve bulunduğunuz bölgenin meteorolojik güneşlenme verilerini analiz ederek, size en uygun güneş enerjisi sistemini (GES) tasarlıyoruz. Sistem algoritmamız; çatınızın eğimi ve yönü gibi faktörleri hesaba katarak kaç adet panele ihtiyacınız olduğunu, kullanmanız gereken inverter kapasitesini ve yıllık üretebileceğiniz tahmini elektrik miktarını (kWh) yüksek hassasiyetle hesaplar.</p>
+            </div>
+            <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+                <div class="service-image-wrapper rounded-4 shadow-lg">
+                    <img src="/images/hizmetlerimizgünespaneli.jpg" alt="Güneş Paneli Analizi" class="service-image">
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center mb-5 pb-lg-5 bg-light p-4 rounded-4 shadow-sm">
+            <div class="col-lg-6 order-lg-2">
+                <h2 class="fw-bold mb-4">2. Yağmur Suyu Hasadı Planlaması</h2>
+                <p>Tatlı su kaynaklarının hızla tükendiği günümüzde, çatınıza düşen her damla yağmuru değerlendirmeniz için detaylı bir su yönetimi planı sunuyoruz. Bölgenizin geçmiş yıllara ait yağış ortalamaları ve çatı alanınızı baz alarak, yıllık su toplama potansiyelinizi ortaya çıkarıyoruz. Bahçe sulama, araç yıkama veya rezervuar kullanımı gibi ihtiyaçlarınız doğrultusunda, eviniz için en ideal yağmur suyu toplama deposu hacmini hesaplıyoruz.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1 mb-4 mb-lg-0">
+                <div class="service-image-wrapper rounded-4 shadow">
+                    <img src="/images/kututank.jpg" alt="Yağmur Suyu Deposu" class="service-image">
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center mb-5 pb-lg-5">
+            <div class="col-lg-6 order-lg-1">
+                <h2 class="fw-bold mb-4">3. Ekonomik Kazanç ve ROI Hesaplaması</h2>
+                <p>Sürdürülebilir teknolojilere yapılan yatırımlar, sadece doğayı değil aile bütçenizi de korur. SolaRain olarak, kurmayı planladığınız Güneş Paneli ve Yağmur Suyu Hasadı sistemlerinin güncel piyasa koşullarındaki yaklaşık kurulum maliyetlerini hesaplıyoruz. Bu yatırımla birlikte aylık faturalarınızda oluşacak düşüşü analiz ediyor, sistemin kendini kaç yılda amorti edeceğini (ROI) net bir şekilde ortaya koyuyoruz.</p>
+            </div>
+
+            <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+                <div class="service-image-wrapper rounded-4 shadow-lg">
+                    <img src="/images/tabletteanaliz2.jpeg" alt="SolaRain Ekonomik Analiz" class="service-image">
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center mb-5 pb-lg-5 bg-light p-4 rounded-4 shadow-sm">
+            <div class="col-lg-6 order-lg-2">
+                <h2 class="fw-bold mb-4">4. Çevresel Etki ve Karbon Raporlaması</h2>
+                <p>Kuracağınız yenilenebilir sistemlerin gezegenimize olan pozitif etkisini görünür kılıyoruz. Analizlerimiz sonucunda; şebekeden çekmediğiniz elektrik ve kullanmadığınız şebeke suyu sayesinde yıllık kaç ton karbondioksit (CO₂) salınımını engellediğinizi bilimsel verilerle hesaplıyoruz. Üstelik bu çevresel katkının, doğada kaç adet yetişkin ağacın karbon emilimine eşdeğer olduğunu göstererek somut bir rapor halinde size sunuyoruz.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1 mb-4 mb-lg-0">
+                <div class="service-image-wrapper rounded-4 shadow">
+                    <img src="/images/ciftci.jpg" alt="Sürdürülebilir Gelecek" class="service-image">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .services-page {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.8;
+        color: #333;
+    }
+
+    h2 {
+        color: #2c3e50;
+    }
+
+    /* --- FAYDALAR SAYFASI İLE BİREBİR AYNI KUTU (WRAPPER) TASARIMI --- */
+    .service-image-wrapper {
+        width: 100%;
+        height: 380px;
+        overflow: hidden;
+    }
+
+    .service-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        display: block;
+    }
+
+    /* Kutu sabit, resim içeriden büyür */
+    .service-image-wrapper:hover .service-image {
+        transform: scale(1.06);
+    }
+
+    .image-placeholder {
+        width: 100%;
+        height: 100%;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    /* Mobilde resim kutuları taşmasın */
+    @@media (max-width: 768px) {
+        .service-image-wrapper {
+            height: 250px;
+        }
+    }
+</style>

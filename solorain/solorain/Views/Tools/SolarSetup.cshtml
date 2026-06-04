@@ -1,0 +1,257 @@
+@{
+    ViewData["Title"] = "Yeni Güneş Paneli Kurulumu";
+}
+
+<style>
+    :root {
+        --primary-green: #2ecc71;
+        --dark-green: #27ae60;
+        --warning-yellow: #f1c40f;
+        --light-bg: #f9fdfa;
+        --card-border: #e0e0e0;
+    }
+    .solar-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--light-bg);
+        color: #333;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .header-title {
+        color: var(--dark-green);
+        border-bottom: 3px solid var(--primary-green);
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .subtitle-text {
+        text-align: center;
+        color: #6c757d;
+        margin-bottom: 40px;
+        font-size: 1.1em;
+    }
+    .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    @@media (max-width: 900px) {
+        .grid-layout { grid-template-columns: 1fr; }
+    }
+    .card {
+        background: white;
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        border-top: 5px solid var(--primary-green);
+        display: flex;
+        flex-direction: column;
+    }
+    .card h3 {
+        margin-top: 0;
+        color: var(--dark-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+        font-size: 1.4em;
+    }
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 0.95em;
+        color: #444;
+    }
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 1em;
+        transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--primary-green);
+        outline: none;
+    }
+    .form-group small {
+        display: block;
+        margin-top: 4px;
+        color: #888;
+        font-size: 0.8em;
+    }
+    .btn-calc {
+        background-color: var(--warning-yellow);
+        color: #333;
+        border: none;
+        padding: 18px 30px;
+        font-size: 1.2em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 35px;
+        transition: background 0.3s, transform 0.2s;
+        box-shadow: 0 4px 10px rgba(241,196,15,0.3);
+    }
+    .btn-calc:hover {
+        background-color: #f39c12;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="solar-container mt-4">
+    <h1 class="header-title">Kapsamlı Keşif ve Kurulum Analizi</h1>
+    <p class="subtitle-text">Evinize en uygun sistemi tasarlayabilmemiz için lütfen aşağıdaki bilgileri doldurun.</p>
+
+    <form action="/Tools/SolarSimulation" method="get">
+
+        <div class="grid-layout">
+
+            {{-- KART 1 --}}
+            <div class="card">
+                <h3>📍 1. Genel ve Çevresel Bilgiler</h3>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Bölge / İl</label>
+                        <select name="location">
+                            <option value="41.0,28.9" selected>Marmara — İstanbul</option>
+                            <option value="40.1,29.0">Marmara — Bursa</option>
+                            <option value="39.9,32.8">İç Anadolu — Ankara</option>
+                            <option value="38.4,27.1">Ege — İzmir</option>
+                            <option value="36.8,30.7">Akdeniz — Antalya</option>
+                            <option value="37.0,35.3">Güneydoğu — Adana</option>
+                            <option value="37.7,36.9">Güneydoğu — Gaziantep</option>
+                            <option value="41.0,39.7">Karadeniz — Trabzon</option>
+                            <option value="41.3,36.3">Karadeniz — Samsun</option>
+                            <option value="39.7,43.1">Doğu Anadolu — Erzurum</option>
+                        </select>
+                        <small>NASA POWER güneş verisi bu koordinatlar üzerinden sorgulanır.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Ev Tipi</label>
+                        <select name="houseType">
+                            <option value="mustakil">Müstakil / Villa</option>
+                            <option value="apartman">Apartman (Ortak Çatı)</option>
+                            <option value="diger">Diğer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>İklim Yükü</label>
+                        <select name="climateLoad">
+                            <option value="normal">Normal (Ilıman)</option>
+                            <option value="karli">Yoğun Kar Yağışlı</option>
+                            <option value="ruzgarli">Çok Rüzgarlı</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            {{-- KART 2 --}}
+            <div class="card">
+                <h3>⚡ 2. Elektrik Tüketimi Analizi</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Aylık Ortalama Tüketim (kWh)</label>
+                        <input type="number" name="monthly-kwh" value="250" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Aylık Fatura Tutarı (TL)</label>
+                        <input type="number" name="monthly-bill" value="850" min="1">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Tüketim Mevsime Göre Değişiyor mu?</label>
+                        <select name="seasonDiff">
+                            <option value="yok">Hayır, genelde sabit</option>
+                            <option value="yaz">Evet, yazın çok artıyor (klima)</option>
+                            <option value="kis">Evet, kışın çok artıyor (ısıtma)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            {{-- KART 3 --}}
+            <div class="card">
+                <h3>🏠 3. Çatı ve Alan Analizi</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Çatı Tipi</label>
+                        <select name="roofType">
+                            <option value="egimli">Eğimli Çatı</option>
+                            <option value="duz">Düz Çatı (Teras)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kullanılabilir Alan (m²)</label>
+                        <input type="number" name="roof-area" value="40" min="1">
+                        <small>Panel yerleştirilebilecek net alan.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Çatı Yönü</label>
+                        <select name="roofDirection">
+                            <option value="guney">Güney (En ideal)</option>
+                            <option value="guneydogu">Güneydoğu / Güneybatı</option>
+                            <option value="dogu-bati">Doğu / Batı</option>
+                            <option value="kuzey">Kuzey (Tavsiye edilmez)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Çatı Eğim Açısı (Derece)</label>
+                        <input type="number" name="tiltAngle" placeholder="30" value="30" min="0" max="90">
+                        <small>Standart eğimli çatı için 30–35 uygundur.</small>
+                    </div>
+                </div>
+            </div>
+
+            {{-- KART 4 --}}
+            <div class="card">
+                <h3>⚙️ 4. Sistem Tercihleri ve Bütçe</h3>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Nasıl Bir Sistem İstiyorsunuz?</label>
+                        <select name="systemType">
+                            <option value="on-grid">On-Grid (Şebekeye Bağlı — Akü yok)</option>
+                            <option value="off-grid">Off-Grid (Bağımsız — Akülü)</option>
+                            <option value="hybrid">Hibrit (Akü + Şebeke)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Öncelikli Amacınız</label>
+                        <select name="goal">
+                            <option value="azaltmak">Faturayı Azaltmak</option>
+                            <option value="sifirlamak">Faturayı Sıfırlamak</option>
+                            <option value="bagimsizlik">Tam Enerji Bağımsızlığı</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tahmini Bütçe (TL)</label>
+                        <input type="number" name="budget" placeholder="Örn: 150000" min="0">
+                        <small>Opsiyonel — maliyet karşılaştırması için.</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-calc">
+            ☀️ Analizi Tamamla ve Sistem Önerisi Al
+        </button>
+
+    </form>
+</div>

@@ -1,0 +1,83 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Giriş Yap / Kayıt Ol";
+}
+
+<style>
+    .login-page-wrapper { display: flex; align-items: center; justify-content: center; min-height: 70vh; background-color: #f8fcf9; padding: 40px 15px; }
+    .custom-auth-card { width: 100%; max-width: 420px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 30px; }
+    .nav-pills .nav-link { color: #198754; font-weight: 600; }
+    .nav-pills .nav-link.active { background-color: #198754 !important; }
+    .btn-solarain-green { background-color: #198754; color: white; border-radius: 50px; padding: 10px; font-weight: bold; border: none; width: 100%; transition: 0.3s; }
+    .btn-solarain-green:hover { background-color: #146c43; transform: translateY(-2px); }
+</style>
+
+<div class="login-page-wrapper">
+    <div class="custom-auth-card">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-success">SolaRain</h3>
+            <p class="text-muted small">Sürdürülebilir bir gelecek için giriş yapın.</p>
+        </div>
+
+        <ul class="nav nav-pills nav-justified mb-4" id="authTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link @(ViewBag.ActiveTab == "register" ? "" : "active")" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-panel" type="button">Giriş Yap</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link @(ViewBag.ActiveTab == "register" ? "active" : "")" id="register-tab" data-bs-toggle="pill" data-bs-target="#register-panel" type="button">Kayıt Ol</button>
+            </li>
+        </ul>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+        }
+        @if (ViewBag.RegisterError != null)
+        {
+            <div class="alert alert-danger">@ViewBag.RegisterError</div>
+        }
+        @if (ViewBag.SuccessMessage != null)
+        {
+            <div class="alert alert-success">@ViewBag.SuccessMessage</div>
+        }
+
+        <div class="tab-content">
+            
+            <div class="tab-pane fade @(ViewBag.ActiveTab == "register" ? "" : "show active")" id="login-panel">
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">E-posta</label>
+                        <input type="email" name="email" class="form-control" placeholder="isminiz@ornek.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Şifre</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-solarain-green mt-2">Oturum Aç</button>
+                </form>
+            </div>
+
+            <div class="tab-pane fade @(ViewBag.ActiveTab == "register" ? "show active" : "")" id="register-panel">
+                <form asp-controller="Account" asp-action="Register" method="post">
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Ad Soyad</label>
+                        <input type="text" name="userName" class="form-control" placeholder="Solo Rain" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">E-posta</label>
+                        <input type="email" name="email" class="form-control" placeholder="isminiz@ornek.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Şifre</label>
+                        <input type="password" name="password" class="form-control" placeholder="En az 8 karakter" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-solarain-green mt-2">Ücretsiz Kayıt Ol</button>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+</div>

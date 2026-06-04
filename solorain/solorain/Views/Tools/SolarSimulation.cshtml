@@ -1,0 +1,208 @@
+@model SolaRain.Models.SolarSimulationViewModel
+@{
+    ViewData["Title"] = "Güneş Paneli Yatırım Simülasyonu";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container py-4">
+    <h2 class="text-success fw-bold mb-4">
+        Güneş Paneli Yatırım Simülasyonu: <span class="text-dark">@Model.LocationName</span>
+    </h2>
+
+    <div class="row g-3 mb-4 text-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 bg-white" style="border-radius: 15px;">
+                <p class="text-muted mb-1">Enerji Bağımsızlığı</p>
+                <h3 class="fw-bold text-success">%@Model.EnergyIndependence</h3>
+                <small class="text-secondary">Şebekeden tasarruf oranı</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 bg-white" style="border-radius: 15px;">
+                <p class="text-muted mb-1">Günlük Ortalama Üretim</p>
+                <h3 class="fw-bold text-primary">@Model.DailyAverageProduction.ToString("N1") kWh</h3>
+                <small class="text-secondary">Yıllık ortalama üzerinden</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 bg-white" style="border-radius: 15px;">
+                <p class="text-muted mb-1">Sistem Ömrü</p>
+                <h3 class="fw-bold text-warning">@Model.SystemLifeSpan+ Yıl</h3>
+                <small class="text-secondary">Panel garanti süresi</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 p-4" style="border-radius: 20px;">
+                <h5 class="fw-bold mb-4">Yıllık Üretim vs. Tüketim Analizi</h5>
+                <canvas id="energyChart" style="max-height: 350px;"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow border-0 p-4 bg-light" style="border-radius: 20px;">
+                <h5 class="fw-bold text-dark"><i class="bi bi-lightbulb-fill text-warning"></i> Veri Odaklı Öneriler</h5>
+                <ul class="list-group list-group-flush bg-transparent mt-3">
+                    <li class="list-group-item bg-transparent border-0 ps-0">
+                        <strong>📍 Çatı Açısı:</strong> Panelleri 35 derece eğimle yerleştirmeniz verimi %12 artırır.
+                    </li>
+                    <li class="list-group-item bg-transparent border-0 ps-0">
+                        <strong>🔋 Batarya:</strong> Hibrit sistem seçtiğiniz için gece tüketiminizin %90'ını karşılayabilirsiniz.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-cash-stack text-success"></i> Yatırım ve Ekonomik Kazanç Özeti</h4>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center" style="border-radius: 15px; border-bottom: 4px solid #6c757d;">
+                <i class="bi bi-wallet2 fs-2 text-secondary mb-2"></i>
+                <small class="text-muted d-block">Tahmini Kurulum Maliyeti</small>
+                <h4 class="fw-bold mt-2">₺@Model.EstimatedCost.ToString("N0")</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center" style="border-radius: 15px; border-bottom: 4px solid #2ecc71;">
+                <i class="bi bi-graph-up-arrow fs-2 text-success mb-2"></i>
+                <small class="text-muted d-block">Yıllık Ortalama Tasarruf</small>
+                <h4 class="fw-bold mt-2 text-success">₺@Model.AnnualSavings.ToString("N0")</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center" style="border-radius: 15px; border-bottom: 4px solid #f1c40f;">
+                <i class="bi bi-hourglass-split fs-2 text-warning mb-2"></i>
+                <small class="text-muted d-block">Kendini Ödeme Süresi (ROI)</small>
+                <h4 class="fw-bold mt-2">@Model.RoiYears.ToString("N1") Yıl</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center" style="border-radius: 15px; border-bottom: 4px solid #3498db;">
+                <i class="bi bi-trophy fs-2 text-primary mb-2"></i>
+                <small class="text-muted d-block">25 Yıllık Net Kazanç</small>
+                <h4 class="fw-bold mt-2 text-primary">₺@Model.NetEarnings25Years.ToString("N0")</h4>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5 mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 20px;">
+                <div class="row g-0">
+                    <div class="col-md-4 d-flex align-items-center justify-content-center text-white" style="background: linear-gradient(135deg, #27ae60, #2ecc71); padding: 30px;">
+                        <div class="text-center">
+                            <i class="bi bi-cloud-haze2-fill fs-1"></i>
+                            <h2 class="fw-bold mt-2 mb-0">@Model.CarbonSavedTons.ToString("N1") Ton</h2>
+                            <small class="text-uppercase" style="letter-spacing: 1px;">Yıllık CO₂ Azaltımı</small>
+                        </div>
+                    </div>
+                    <div class="col-md-8 bg-white p-4">
+                        <h4 class="fw-bold text-dark"><i class="bi bi-tree-fill text-success me-2"></i> Doğa Mirasınız</h4>
+                        <p class="text-muted lead" style="font-size: 1.1rem;">
+                            Kuracağınız bu sistem sayesinde, her yıl <strong>@Model.TreesSaved ağacın</strong> temizlediği havaya eşdeğer bir katkı sağlıyorsunuz.
+                            Gelecek nesillere daha yeşil bir dünya bırakmak için yaptığınız bu tercih, sadece bir yatırım değil, doğaya verilen bir sözdür.
+                        </p>
+                        <div class="progress mt-3" style="height: 10px; border-radius: 5px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: @(Math.Min(Model.EnergyIndependence, 100))%;" aria-valuenow="@Model.EnergyIndependence" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <small class="text-muted mt-2 d-block">*Bu sistem 25 yıl boyunca yaklaşık @(Model.TreesSaved * 25) ağacı kurtaracaktır.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0" style="border-radius: 20px; background-color: #f8fdf9; border-left: 10px solid #2ecc71;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">🔍 Uzman Görüşü ve Yatırım Tavsiyesi</h5>
+                            <p class="small text-muted mb-0 text-uppercase" style="letter-spacing: 1px;">Analitik Değerlendirme</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-success px-4 py-2 fs-6 mb-1" style="border-radius: 50px;">
+                                @(Model.RoiYears <= 7 ? "KESİNLİKLE MANTIKLI" : "MANTIKLI YATIRIM")
+                            </span>
+                            <h3 class="text-success fw-bold mb-0">@(Math.Round(Math.Min(9.8, 10 - (Model.RoiYears / 5.0)), 1)) / 10</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-7 border-end">
+                            <h6 class="fw-bold">Neden Bu Sistemi Kurmalısınız?</h6>
+                            <p class="text-muted small">
+                                Analiz sonuçlarınız, yüksek güneşlenme verimi ve <strong>@Model.RoiYears.ToString("N1") yıllık</strong> kısa amortisman süresiyle bu yatırımın finansal olarak mükemmel bir noktada olduğunu gösteriyor.
+                                Elektrik faturalarınızdaki <strong>%@Model.EnergyIndependence'lik bağımsızlık</strong>, sistemin kendini ödeme hızını ciddi anlamda artırıyor.
+                            </p>
+                        </div>
+                        <div class="col-md-5 ps-md-4">
+                            <h6 class="fw-bold text-warning"><i class="bi bi-shield-check"></i> SolaRain'in Dürüst Notu:</h6>
+                            <p class="text-muted small">
+                                "Eğer çatı alanınız uygunsa ve bu bütçeyi ayırabiliyorsanız, beklemek size sadece maliyet artışı getirir.
+                                SolaRain olarak bu projeyi hayata geçirmenizi <strong>şiddetle tavsiye ediyoruz.</strong>"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4 mb-5">
+        <div class="col-12">
+            <div class="alert alert-info border-0 shadow-sm" style="border-radius: 12px;">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                <strong>Not:</strong> Hesaplamalar güncel enerji birim fiyatları ve seçtiğiniz bölgenin ortalama güneşlenme süresi baz alınarak <strong>SolaRain Simülasyon Motoru</strong> tarafından yapılmıştır.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('energyChart').getContext('2d');
+    
+    // C# Modelinden gelen verileri JavaScript dizilerine aktarıyoruz
+    var prodData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyProduction));
+    var consData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyConsumption));
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
+            datasets: [{
+                label: 'Tahmini Üretim (kWh)',
+                data: prodData,
+                borderColor: '#2ecc71',
+                backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'Ortalama Tüketim (kWh)',
+                data: consData,
+                borderColor: '#3498db',
+                borderDash: [5, 5],
+                fill: false,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>

@@ -1,0 +1,310 @@
+-@{
+    ViewData["Title"] = "Mevcut Yağmur Suyu Analizi";
+}
+
+<style>
+    :root {
+        --primary-blue: #0dcaf0;
+        --dark-blue: #087990;
+        --action-color: #ffc107;
+        --light-bg: #f4fbfd;
+        --card-border: #e0e0e0;
+    }
+
+    .rain-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--light-bg);
+        color: #333;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .header-title {
+        color: var(--dark-blue);
+        border-bottom: 3px solid var(--primary-blue);
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .subtitle-text {
+        text-align: center;
+        color: #6c757d;
+        margin-bottom: 35px;
+        font-size: 1.1em;
+    }
+
+    .grid-layout-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    @@media (max-width: 900px) {
+        .grid-layout-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .card {
+        background: white;
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        border-top: 5px solid var(--primary-blue);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #444;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+            .form-group input:focus, .form-group select:focus {
+                border-color: var(--primary-blue);
+                outline: none;
+            }
+
+    .grid-layout-devices {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .consumption-item {
+        background: #f0fbfe;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #cceef6;
+    }
+
+    .btn-calc {
+        background-color: var(--action-color);
+        color: #333;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-calc:hover {
+            background-color: #f39c12;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="rain-container mt-4">
+    <h1 class="header-title">Mevcut Yağmur Suyu Performans Analizi</h1>
+    <p class="subtitle-text">Kurulu deponuzun kapasitesini test edin ve aylık net su tasarrufunuzu hesaplayın.</p>
+
+    <form action="/Tools/RainPerformance" method="get">
+
+        <div class="grid-layout-3">
+
+            <div class="card">
+                <h3>📍 Çatı ve Toplama Potansiyeli</h3>
+                <div class="form-group">
+                    <label>Bölge/İl (Yağış Verisi İçin)</label>
+                    <select name="location">
+                        <option value="41.0,28.9" selected>Marmara - İstanbul</option>
+                        <option value="39.9,32.8">İç Anadolu - Ankara</option>
+                        <option value="38.4,27.1">Ege - İzmir</option>
+                        <option value="37.0,35.3">Akdeniz - Adana</option>
+                        <option value="41.0,39.7">Karadeniz - Trabzon</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sisteme Bağlı Çatı Alanı (m²)</label>
+                    <input type="number" name="roofArea" value="80" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Çatı Tipi</label>
+                    <select name="roofType">
+                        <option value="egimli" selected>Eğimli Çatı</option>
+                        <option value="duz">Düz Çatı (Teras)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Çatı Malzemesi (Akış Katsayısı)</label>
+                    <select name="roofMaterial">
+                        <option value="0.95">Metal / Sac (En yüksek akış)</option>
+                        <option value="0.85" selected>Kiremit / Shingle (Orta akış)</option>
+                        <option value="0.70">Beton (Düşük akış)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Hava Kirliliği / Toz Riski</label>
+                    <select name="pollutionRisk">
+                        <option value="az" selected>Düşük (Temiz Hava)</option>
+                        <option value="orta">Orta (Şehir Merkezi)</option>
+                        <option value="cok">Yüksek (Sanayi/İşlek Yol)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🛢️ Depo ve Filtre Durumu</h3>
+                <div class="form-group">
+                    <label>Mevcut Depo Kapasitesi (Litre)</label>
+                    <input type="number" name="tankCapacity" value="2000" min="0">
+                </div>
+                <div class="form-group">
+                    <label>First Flush Hacmi (Litre)</label>
+                    <input type="number" name="firstFlush" value="20" min="0">
+                    <small style="color:#7f8c8d; font-size: 0.8em; margin-top:4px; display:block;">Her yağmurda depoya girmeden önce atılan ilk kirli su miktarı.</small>
+                </div>
+                <div class="form-group">
+                    <label>Depo Konumu</label>
+                    <select name="tankLocation">
+                        <option value="yeralti">Yer Altı (Soğuk, buharlaşma yok)</option>
+                        <option value="yerustu">Yer Üstü (Güneş alıyor)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔌 Pompa ve Şebeke Tasarrufu</h3>
+                <div class="form-group">
+                    <label>Pompa (Hidrofor) Gücü (Watt)</label>
+                    <input type="number" name="pumpPower" value="800" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Pompa Verimi ve Yaşı</label>
+                    <select name="pumpEfficiency">
+                        <option value="yeni">Yeni Nesil (Düşük tüketim)</option>
+                        <option value="eski">Eski Tip (Yüksek tüketim)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Şebeke Suyu Fiyatı (TL/m³)</label>
+                    <input type="number" name="waterPrice" value="30" step="0.5" min="0">
+                    <small style="color:#7f8c8d; font-size: 0.8em; margin-top:4px; display:block;">Faturadan düşülecek gerçek maliyet için.</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card" style="width: 100%; margin-bottom: 25px;">
+            <h3>🚿 Mevcut Su Kullanım Noktaları</h3>
+            <p style="font-size: 0.9em; color: #666;">Topladığınız yağmur suyunu nerelerde kullandığınızı ve sıklığını belirtin.</p>
+
+            <div class="grid-layout-devices">
+
+                <div class="consumption-item">
+                    <label style="font-weight: bold; color: var(--dark-blue); margin-bottom: 10px; display: block;">
+                        <input type="checkbox" name="useGarden" value="true"> 🌱 Bahçe Sulama
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Alan (m²)</label>
+                            <input type="number" name="gardenArea" value="50" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Haftalık Sıklık</label>
+                            <input type="number" name="gardenFreq" value="3" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="consumption-item">
+                    <label style="font-weight: bold; color: var(--dark-blue); margin-bottom: 10px; display: block;">
+                        <input type="checkbox" name="useToilet" value="true"> 🚽 Tuvalet Rezervuarı
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Evdeki Kişi Sayısı</label>
+                            <input type="number" name="toiletPeople" value="4" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Sifon Tipi</label>
+                            <select name="toiletType" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                                <option value="tasarruflu">Tasarruflu (3/6L)</option>
+                                <option value="eski">Eski Tip (9L)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="consumption-item">
+                    <label style="font-weight: bold; color: var(--dark-blue); margin-bottom: 10px; display: block;">
+                        <input type="checkbox" name="useWashing" value="true"> 👕 Çamaşır Makinesi
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Haftalık Yıkama</label>
+                            <input type="number" name="washingFreq" value="3" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Tüketim Sınıfı</label>
+                            <select name="washingType" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                                <option value="45">A Sınıfı (~45L)</option>
+                                <option value="60">Eski Tip (~60L)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="consumption-item">
+                    <label style="font-weight: bold; color: var(--dark-blue); margin-bottom: 10px; display: block;">
+                        <input type="checkbox" name="useCleaning" value="true"> 🚗 Dış Temizlik / Araç
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Aylık Sıklık</label>
+                            <input type="number" name="cleaningFreq" value="2" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8em; color: #555;">Tahmini Su (Litre)</label>
+                            <input type="number" name="cleaningLiter" value="100" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn-calc">
+            Analizi Başlat ve Sürdürülebilirlik Raporunu Gör
+        </button>
+
+    </form>
+</div>

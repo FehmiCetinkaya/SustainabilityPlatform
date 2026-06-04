@@ -1,0 +1,351 @@
+@{
+    ViewData["Title"] = "Yeni Yağmur Suyu Sistemi Kurulumu";
+}
+
+<style>
+    :root {
+        --primary-blue: #0dcaf0;
+        --dark-blue: #087990;
+        --action-color: #ffc107;
+        --light-bg: #f4fbfd;
+        --card-border: #e0e0e0;
+    }
+    .rain-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--light-bg);
+        color: #333;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .header-title {
+        color: var(--dark-blue);
+        border-bottom: 3px solid var(--primary-blue);
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .subtitle-text {
+        text-align: center;
+        color: #6c757d;
+        margin-bottom: 40px;
+        font-size: 1.1em;
+    }
+    .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    @@media (max-width: 900px) {
+        .grid-layout { grid-template-columns: 1fr; }
+    }
+    .card {
+        background: white;
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        border-top: 5px solid var(--primary-blue);
+        display: flex;
+        flex-direction: column;
+    }
+    .card h3 {
+        margin-top: 0;
+        color: var(--dark-blue);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+        font-size: 1.4em;
+    }
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 0.95em;
+        color: #444;
+    }
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 1em;
+        transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--primary-blue);
+        outline: none;
+    }
+    .form-group small {
+        display: block;
+        margin-top: 4px;
+        color: #888;
+        font-size: 0.8em;
+    }
+    .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 5px;
+    }
+    .checkbox-item {
+        background: #f0fbfe;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 0.9em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #cceef6;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .checkbox-item:hover { background: #d9f4fb; }
+    .btn-calc {
+        background-color: var(--action-color);
+        color: #333;
+        border: none;
+        padding: 18px 30px;
+        font-size: 1.2em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 35px;
+        transition: background 0.3s, transform 0.2s;
+        box-shadow: 0 4px 10px rgba(241,196,15,0.3);
+    }
+    .btn-calc:hover {
+        background-color: #f39c12;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="rain-container mt-4">
+    <h1 class="header-title">Yağmur Suyu Keşif ve Analizi</h1>
+    <p class="subtitle-text">Su hasadı potansiyelinizi ve deponuzun boyutunu hesaplamak için bilgileri doldurun.</p>
+
+    <form action="/Tools/RainSimulation" method="get">
+
+        <div class="grid-layout">
+
+            {{-- KART 1: Konum ve Çatı --}}
+            <div class="card">
+                <h3>🏠 1. Konum ve Çatı Analizi</h3>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Bölge / İl</label>
+                        <select name="location">
+                            <option value="41.0,28.9" selected>Marmara — İstanbul</option>
+                            <option value="40.1,29.0">Marmara — Bursa</option>
+                            <option value="39.9,32.8">İç Anadolu — Ankara</option>
+                            <option value="38.4,27.1">Ege — İzmir</option>
+                            <option value="36.8,30.7">Akdeniz — Antalya</option>
+                            <option value="37.0,35.3">Akdeniz — Adana</option>
+                            <option value="41.0,39.7">Karadeniz — Trabzon</option>
+                            <option value="41.3,36.3">Karadeniz — Samsun</option>
+                            <option value="39.7,43.1">Doğu Anadolu — Erzurum</option>
+                        </select>
+                        <small>Open-Meteo ERA5 yağış verisi bu koordinatlar üzerinden sorgulanır.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Ev Tipi</label>
+                        <select name="houseType">
+                            <option value="mustakil">Müstakil Ev</option>
+                            <option value="apartman">Apartman Dairesi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Çatı Tipi</label>
+                        <select name="roofType">
+                            <option value="egimli">Eğimli Çatı</option>
+                            <option value="duz">Düz Çatı</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Çatı Malzemesi (Akış Katsayısı)</label>
+                        <select name="roofMaterial">
+                            <option value="0.95">Metal / Sac — %95</option>
+                            <option value="0.85" selected>Kiremit / Shingle — %85</option>
+                            <option value="0.70">Beton — %70</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kullanılabilir Çatı Alanı (m²)</label>
+                        <input type="number" name="roofArea" value="100" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Çatıda Kirlenme Riski</label>
+                        <select name="pollutionRisk">
+                            <option value="az">Az (Açık alan)</option>
+                            <option value="cok">Çok (Üstünde ağaçlar var)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            {{-- KART 2: Su İhtiyacı --}}
+            <div class="card">
+                <h3>💧 2. Su İhtiyacı ve Amacı</h3>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Toplanan suyu nerede kullanmak istiyorsunuz?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="useGarden" value="true"> 🌱 Bahçe Sulama
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="useToilet" value="true"> 🚽 Tuvalet Rezervuarı
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="useWashing" value="true"> 👕 Çamaşır Makinesi
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="useCleaning" value="true"> 🚗 Genel Temizlik / Araç
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Evde Kaç Kişi Yaşıyor?</label>
+                        <input type="number" name="peopleCount" value="4" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Bahçe Büyüklüğü (m²)</label>
+                        <input type="number" name="gardenArea" value="50" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Haftalık Bahçe Sulama Sıklığı</label>
+                        <select name="gardenFreq">
+                            <option value="0">Bahçe yok</option>
+                            <option value="1">Haftada 1</option>
+                            <option value="2">Haftada 2</option>
+                            <option value="3" selected>Haftada 3</option>
+                            <option value="7">Her gün</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sifon Tipi</label>
+                        <select name="toiletType">
+                            <option value="tasarruflu" selected>Tasarruflu (3/6 L)</option>
+                            <option value="eski">Eski Tip (9 L)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Haftalık Çamaşır Yıkama</label>
+                        <input type="number" name="washingFreq" value="3" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Aylık Genel Temizlik Sıklığı</label>
+                        <input type="number" name="cleaningFreq" value="2" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Temizlik Başına Su (Litre)</label>
+                        <input type="number" name="cleaningLiter" value="100" min="0">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Sistem Beklentisi</label>
+                        <select name="systemExpectation">
+                            <option value="uzun-vadeli">Uzun vadeli kalıcı sistem</option>
+                            <option value="ekonomik">Sadece bahçe için basit/ekonomik sistem</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            {{-- KART 3: Depolama --}}
+            <div class="card">
+                <h3>🛢️ 3. Depolama ve Altyapı</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Su Deposu İçin Uygun Yer</label>
+                        <select name="tankLocation">
+                            <option value="yerustu">Bahçe — Yer Üstü</option>
+                            <option value="yeralti">Bahçe — Yer Altı (Gömülü)</option>
+                            <option value="bodrum">Bodrum / Garaj</option>
+                            <option value="cati">Çatı Katı</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tahmini Depo Kapasitesi (Litre)</label>
+                        <input type="number" name="tankCapacity" value="3000" min="0">
+                        <small>Önerilen başlangıç kapasitesi: 3000L.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>First Flush Hacmi (Litre)</label>
+                        <input type="number" name="firstFlush" placeholder="Örn: 20" value="20" min="0">
+                        <small>Her yağmurda atılan ilk kirli su miktarı.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Şebeke Suyu Fiyatı (TL/m³)</label>
+                        <input type="number" name="waterPrice" placeholder="Örn: 30" value="30" min="0">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Ev tesisatına bağlantı yapılacak mı?</label>
+                        <select name="plumbingIntegration">
+                            <option value="evet">Evet — tuvalet/çamaşır makinesine bağlanacak</option>
+                            <option value="hayir">Hayır — sadece bahçe hortumu</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            {{-- KART 4: Filtreleme --}}
+            <div class="card">
+                <h3>⚙️ 4. Filtreleme ve Ekstralar</h3>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Filtreleme Seviyesi</label>
+                        <select name="filterLevel">
+                            <option value="basit">Yaprak tutucu — Basit Filtre</option>
+                            <option value="orta" selected>First Flush + Tortu Filtresi</option>
+                            <option value="ileri">Karbon + UV — Ev içi kullanım</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Geri Dönüş Süresi (ROI)</label>
+                        <select name="roiImportance">
+                            <option value="onemli">Maliyetini çıkarması önemli</option>
+                            <option value="onemsiz">Amaç doğayı korumak</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tahmini Bütçe (TL)</label>
+                        <input type="number" name="budget" placeholder="Örn: 25000" min="0">
+                        <small>Opsiyonel.</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Akıllı Ekstralar</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="extraSensor" value="true"> 📡 Akıllı seviye sensörü
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="extraSolar" value="true"> ☀️ Güneş paneli entegrasyonu
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-calc">
+            💧 Su Hasadı Simülasyonunu Başlat
+        </button>
+
+    </form>
+</div>

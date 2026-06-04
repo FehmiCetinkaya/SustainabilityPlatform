@@ -1,0 +1,294 @@
+@{
+    ViewData["Title"] = "Güneş Enerjisi Analizi";
+}
+
+<style>
+    :root {
+        --primary-green: #2ecc71;
+        --dark-green: #27ae60;
+        --warning-yellow: #f1c40f;
+        --light-bg: #f9fdfa;
+        --card-border: #e0e0e0;
+    }
+
+    .solar-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--light-bg);
+        color: #333;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .header-title {
+        color: var(--dark-green);
+        border-bottom: 3px solid var(--primary-green);
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .grid-layout-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    @@media (max-width: 900px) {
+        .grid-layout-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .grid-layout-devices {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        border-top: 4px solid var(--primary-green);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--dark-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+    .btn-calc {
+        background-color: var(--warning-yellow);
+        color: #333;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: background 0.3s;
+    }
+
+        .btn-calc:hover {
+            background-color: #f39c12;
+        }
+</style>
+
+<div class="solar-container mt-4">
+    <h1 class="header-title">Kapsamlı Güneş Enerjisi Simülasyonu</h1>
+
+    <form action="/Tools/SolarPerformance" method="post">
+
+        <div class="grid-layout-3">
+
+            <div class="card">
+                <h3>📍 Konum ve Paneller</h3>
+                <div class="form-group">
+                    <label>Bölge/İl (Koordinat)</label>
+                    <select name="location">
+                        <option value="37.0,35.3">Güneydoğu Anadolu - Adana</option>
+                        <option value="41.0,28.9" selected>Marmara - İstanbul</option>
+                        <option value="41.0,39.7">Karadeniz - Trabzon</option>
+                        <option value="39.9,32.8">İç Anadolu - Ankara</option>
+                        <option value="38.4,27.1">Ege - İzmir</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Toplam Panel Gücü (kW)</label>
+                    <input type="number" name="panelPower" value="3.0" step="0.1" min="0.1">
+                </div>
+                <div class="form-group">
+                    <label>Kurulum Eğimi (Derece)</label>
+                    <input type="number" name="tiltAngle" placeholder="Örn: 30" value="30" min="0" max="90">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔋 Akü (Depolama)</h3>
+                <div class="form-group">
+                    <label>Akü Voltajı (V)</label>
+                    <select name="batteryVoltage">
+                        <option value="12">12 V</option>
+                        <option value="24" selected>24 V</option>
+                        <option value="48">48 V</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Akü Kapasitesi (Ah)</label>
+                    <input type="number" name="batteryCapacity" value="200" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Kullanım Payı (Deşarj Oranı)</label>
+                    <select name="dodRate">
+                        <option value="1.00">%100 (Tamamı - Önerilmez)</option>
+                        <option value="0.80" selected>%80 (Güvenli Sınır)</option>
+                        <option value="0.50">%50 (Uzun Ömür)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sistem Verimi</label>
+                    <select name="systemEfficiency">
+                        <option value="0.85">İyi (%85 Verim)</option>
+                        <option value="0.75" selected>Orta (%75 Verim)</option>
+                        <option value="0.60">Kötü (%60 Verim)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔌 İnverter (Çevirici)</h3>
+                <div class="form-group">
+                    <label>İnverter Verimi (%)</label>
+                    <select name="inverterEfficiency">
+                        <option value="0.95">%95</option>
+                        <option value="0.90" selected>%90</option>
+                        <option value="0.85">%85</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Boşta Tüketim (kWh/gün)</label>
+                    <input type="number" name="inverterIdle" value="0.2" step="0.1" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Şebeke Elektrik Fiyatı (TL/kWh)</label>
+                    <input type="number" name="electricityPrice" value="4.5" step="0.1" min="0">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card" style="width: 100%; margin-bottom: 25px;">
+            <h3>🏠 Evdeki Cihazlar (Tüketim)</h3>
+            <p style="font-size: 0.9em; color: #666;">Evde kullandığınız cihazları işaretleyin ve günlük ortalama kullanım sürelerini girin.</p>
+
+            <div class="grid-layout-devices">
+
+                <div class="form-group" style="background: #f1f8f4; padding: 10px; border-radius: 8px;">
+                    <label><input type="checkbox" name="deviceFridge" value="true"> A Sınıfı Buzdolabı</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Güç (Watt)</label>
+                            <input type="number" name="wattFridge" value="120">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Süre (Saat/Gün)</label>
+                            <input type="number" name="hourFridge" value="24">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="background: #f1f8f4; padding: 10px; border-radius: 8px;">
+                    <label><input type="checkbox" name="deviceTv" value="true"> LED Televizyon</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Güç (Watt)</label>
+                            <input type="number" name="wattTv" value="80">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Süre (Saat/Gün)</label>
+                            <input type="number" name="hourTv" value="4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="background: #f1f8f4; padding: 10px; border-radius: 8px;">
+                    <label><input type="checkbox" name="deviceWashing" value="true"> Çamaşır Makinesi</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Güç (Watt)</label>
+                            <input type="number" name="wattWashing" value="1500">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Süre (Saat/Gün)</label>
+                            <input type="number" name="hourWashing" value="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="background: #f1f8f4; padding: 10px; border-radius: 8px;">
+                    <label><input type="checkbox" name="deviceAc" value="true"> Klima (A++ Inverter)</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Güç (Watt)</label>
+                            <input type="number" name="wattAc" value="900">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Süre (Saat/Gün)</label>
+                            <input type="number" name="hourAc" value="5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="background: #f1f8f4; padding: 10px; border-radius: 8px;">
+                    <label><input type="checkbox" name="deviceLaptop" value="true"> Bilgisayar</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Güç (Watt)</label>
+                            <input type="number" name="wattLaptop" value="60">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Süre (Saat/Gün)</label>
+                            <input type="number" name="hourLaptop" value="4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="background: #f1f8f4; padding: 10px; border-radius: 8px;">
+                    <label><input type="checkbox" name="deviceDishwasher" value="true"> Bulaşık Makinesi</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Güç (Watt)</label>
+                            <input type="number" name="wattDishwasher" value="1200">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.75em; color: #7f8c8d;">Süre (Saat/Gün)</label>
+                            <input type="number" name="hourDishwasher" value="1">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn-calc">
+            Analizi Başlat ve Sürdürülebilirlik Raporunu Gör
+        </button>
+
+    </form>
+</div>

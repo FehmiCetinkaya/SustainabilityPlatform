@@ -1,0 +1,332 @@
+:root {
+    --solarain-green: #198754;
+    --navbar-white: #ffffff; /* Logonun beyazıyla birebir aynı */
+}
+html {
+    scroll-behavior: smooth;
+}
+/* 1. SCROLL VE GENEL YAPI */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto !important; /* Kaydırma çubuğunu zorla açtık */
+}
+
+/* 2. NAVBAR (İnce ve Sabit: 80px) */
+.navbar {
+    background-color: var(--navbar-white) !important;
+    border-bottom: 4px solid var(--solarain-green) !important;
+    min-height: 95px !important; /* Changed from height to min-height to allow expansion */
+    padding: 0.5rem 2rem !important;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1050;
+}
+
+/* 3. LOGO (Büyük ve Barın Beyazıyla Uyumlu) */
+.navbar-brand {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+    .navbar-brand img {
+        height: 60px !important; /* Logo büyük kalsın */
+        width: auto;
+        background-color: var(--navbar-white) !important;
+        /* Negatif margin ile logoyu çizginin üzerine taşırdık, barı şişirmez */
+        margin-bottom: -2px;
+        margin-top: 1px;
+        z-index: 1100;
+        margin-left: 10px;
+    }
+
+/* 4. MENÜ YAZILARI VE YERLEŞİM (Arama kutusundan uzaklaştırdık) */
+.navbar-nav {
+    margin-left: 0 !important;
+}
+
+@media (min-width: 992px) {
+    .navbar-nav {
+        margin-left: 2rem !important;
+    }
+}
+
+    .navbar-nav .nav-link {
+        color: var(--solarain-green) !important;
+        font-weight: 700 !important;
+        font-size: 1.1rem;
+        position: relative;
+        padding: 0.5rem 1rem !important;
+    }
+
+        /* 5. ORTADAN BAŞLAYAN ANİMASYON */
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            bottom: -14px; /* Yeşil ana çizgiyle tam hizalı */
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--solarain-green);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 80%;
+        }
+
+/* 6. HERO SECTION (Resmin Geri Gelmesi İçin) */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 80px); /* Ekranın geri kalanını tam doldurur */
+    /* Resim yolunu kontrol et: images klasörü bir üst dizindeyse '../' kullanır */
+    background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('../images/hero-bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    margin: 0 !important;
+}
+
+.text-shadow-custom {
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+
+
+
+
+/* Kartların Hover Efekti (Hafif Büyüme ve Yükselme) */
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    background-color: #ffffff;
+}
+
+    .feature-card:hover {
+        transform: translateY(-10px) scale(1.0002); /* Hafifçe yukarı kalkar ve büyür */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+    }
+
+/* Sembol Daireleri İçin Hafif Gölge */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.shadow-icon {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Daire arkasındaki o hafif gölge */
+}
+
+/* Sayfa genelinde tutarlılık için geçiş yumuşatması */
+.transition-hover {
+    transition: all 0.3s ease-in-out;
+}
+
+
+
+
+
+
+/* --- HAKKIMIZDA RESİM ZOOM EFEKTİ --- */
+
+/* Resmin dış çerçevesi - Boyutu sabit tutar */
+.about-img-wrapper {
+    position: relative;
+    overflow: hidden; /* Resim büyüdüğünde dışarı taşmasını engeller */
+}
+
+/* Resmin kendisi */
+.about-zoom-img {
+    transition: transform 0.8s ease-in-out; /* Hareketin yumuşaklığı */
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Fareyle üzerine gelince sadece resim büyür */
+.about-img-wrapper:hover .about-zoom-img {
+    transform: scale(1.08); /* %8 büyüme sağlar, kutu yerinden oynamaz */
+}
+
+
+
+
+
+
+/* İletişim Bölümü Çerçeve ve Gölge Güncellemesi */
+.contact-section {
+    /* Çerçeveyi 3px yaptık ve tam yeşil verdik */
+    border: 3px solid var(--solarain-green) !important;
+    /* Daha dolgun ve yumuşak bir gölge ekledik */
+    box-shadow: 0 15px 40px rgba(25, 135, 84, 0.15) !important;
+    background-color: #ffffff;
+    transition: all 0.4s ease-in-out;
+}
+
+    /* Üzerine gelince gölge biraz daha belirginleşsin (Interaktivite iyidir!) */
+    .contact-section:hover {
+        box-shadow: 0 20px 50px rgba(25, 135, 84, 0.25) !important;
+        transform: translateY(-5px);
+    }
+
+
+
+
+
+
+/* --- Ekip Bölümü Arka Plan Güncellemesi --- */
+.team-section {
+    /* bg-light'tan daha koyu, profesyonel bir gri tonu */
+    background-color: #f0f4f2 !important;
+    /* Bölümü daha derin göstermek için çok ince bir çerçeve */
+    border: 1px solid rgba(25, 135, 84, 0.1);
+    /* Diğer kartlarla uyumlu bir gölge */
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+    .team-section h2 {
+        color: #333; /* Başlık daha net olsun */
+    }
+
+    /* İsimlerin altına küçük bir efekt (Opsiyonel) */
+    .team-section h5 {
+        transition: color 0.3s ease;
+    }
+
+    .team-section .col-md-3:hover h5 {
+        color: var(--solarain-green); /* Fareyle üzerine gelince isim yeşile döner */
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+/* Giriş Sayfası Arka Planı (Hafif bir doğa dokusu) */
+.login-container {
+    min-height: 80vh;
+    background-color: #f8fcf9;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+}
+
+/* SolaRain Özel Buton */
+.btn-solarain {
+    background-color: #198754;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+    .btn-solarain:hover {
+        background-color: #146c43;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+        color: white;
+    }
+
+/* Sekme Stilleri */
+.nav-pills .nav-link {
+    color: #198754;
+}
+
+    .nav-pills .nav-link.active {
+        background-color: #198754 !important;
+    }
+
+/* --- MOBILE NAVBAR ENHANCEMENTS --- */
+@media (max-width: 991.98px) {
+    .navbar {
+        height: auto !important;
+        padding: 0.5rem 1rem !important;
+    }
+
+    .navbar-collapse {
+        background: white;
+        padding: 1.5rem;
+        border-top: 1px solid rgba(25, 135, 84, 0.1);
+        margin-top: 0.5rem;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        border-radius: 0 0 1rem 1rem;
+    }
+
+    .navbar-nav {
+        align-items: flex-start !important; /* Mobile'da sola yasla */
+        gap: 1rem !important;
+        margin-bottom: 1.5rem;
+    }
+
+    .navbar-nav .nav-link::after {
+        display: none; /* Mobile'da alt çizgiyi kaldır */
+    }
+
+    .navbar-brand img {
+        height: 50px !important; /* Mobilde logoyu biraz küçült */
+    }
+}
+
+
+
+
+
+    /*
+        //////////////////////////////////////////////////////////////////////////////////////////////////
+    */
+
+
+/* Giriş Sayfası Konteynırı */
+.login-container {
+    min-height: 80vh;
+    background-color: #f8fcf9;
+    padding: 50px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+}
+
+/* SolaRain Yeşil Butonu */
+.btn-solarain {
+    background-color: #198754;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+    .btn-solarain:hover {
+        background-color: #146c43;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+    }
+
+/* Sekme (Tab) Renkleri */
+.nav-pills .nav-link {
+    color: #198754;
+}
+
+    .nav-pills .nav-link.active {
+        background-color: #198754 !important;
+    }

@@ -1,0 +1,29 @@
+## Build/Output
+[Bb]in/
+[Oo]bj/
+out/
+[Tt]emp/
+
+## IDEs/Editors
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Databases & Cache
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## User secrets & Sensitive configuration
+appsettings.Development.json
+secrets.json
